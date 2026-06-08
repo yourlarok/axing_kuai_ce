@@ -1,0 +1,63 @@
+<scroll-view class="detail-page" scroll-y>
+  <view class="detail-shell">
+    <view class="paper-bg"></view>
+
+    <view class="detail-hero">
+      <view class="hero-tag">深度画像</view>
+      <view class="hero-name-en" wx:if="{{result.name}}">{{result.name}}</view>
+      <view class="hero-name-cn">{{result.cnName || '你的角色画像'}}</view>
+      <view class="hero-meta">
+        <text wx:if="{{result.show}}">《{{result.show}}》</text>
+        <text wx:if="{{result.archetype}}">{{result.archetype}}</text>
+      </view>
+      <view class="hero-slogan" wx:if="{{result.slogan}}">"{{result.slogan}}"</view>
+    </view>
+
+    <!-- 6 个模块卡片：TA是谁 / 你为什么像TA / 强项 / 补足点 / 关系里的你 / 行走江湖小贴士 -->
+    <view class="modules">
+      <view
+        class="m-card {{item.cardClass}}"
+        wx:for="{{insight.modules}}"
+        wx:key="key"
+      >
+        <view class="m-header">
+          <view class="m-badge {{item.badgeClass}}">{{item.badge}}</view>
+          <view class="m-title">{{item.title}}</view>
+          <image class="m-scribble" src="{{item.scribbleUri}}" mode="aspectFit"></image>
+        </view>
+
+        <view wx:if="{{item.list}}" class="m-list">
+          <view class="m-item" wx:for="{{item.list}}" wx:for-item="row" wx:key="key">
+            <view class="m-item-head">
+              <view class="m-dot" style="background: {{row.color || '#1a1a1a'}};">{{row.icon}}</view>
+              <view class="m-item-title">{{row.title}}</view>
+              <view class="m-item-percent">{{row.percent}}%</view>
+            </view>
+            <view class="m-item-text">{{row.detail}}</view>
+          </view>
+        </view>
+
+        <block wx:else>
+          <view wx:if="{{item.lead}}" class="m-lead">{{item.lead}}</view>
+          <view class="m-text">
+            <block wx:for="{{item.segments}}" wx:for-item="seg" wx:for-index="segIdx" wx:key="segIdx">
+              <text wx:if="{{seg.type === 'highlight'}}" class="highlight">{{seg.value}}</text>
+              <text wx:else>{{seg.value}}</text>
+            </block>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="footer-actions">
+      <view class="back-btn" bindtap="goBack" hover-class="back-btn-hover">
+        <text class="back-arrow">‹</text>
+        <text> 返回结果页 </text>
+      </view>
+    </view>
+
+    <image class="sparkle decor-sparkle-1" src="{{sparkleUri}}" mode="aspectFit"></image>
+    <image class="sparkle decor-sparkle-2" src="{{sparkleUri}}" mode="aspectFit"></image>
+    <image class="lightning decor-lightning-1" src="{{lightningUri}}" mode="aspectFit"></image>
+  </view>
+</scroll-view>

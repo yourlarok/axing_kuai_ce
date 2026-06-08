@@ -1,0 +1,330 @@
+page {
+  background: #F2D5C4;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #1a1a1a;
+}
+
+.detail-page {
+  min-height: 100vh;
+  background: #F2D5C4;
+  padding: 32rpx 28rpx 80rpx;
+  box-sizing: border-box;
+}
+
+/* ─── 米色纸卡容器 ─── */
+.detail-shell {
+  position: relative;
+  padding: 56rpx 36rpx 60rpx;
+  min-height: calc(100vh - 64rpx);
+  overflow: visible;
+}
+
+.paper-bg {
+  position: absolute;
+  top: 24rpx;
+  bottom: 24rpx;
+  left: 16rpx;
+  right: 16rpx;
+  background: #F5ECD7;
+  border: 6rpx solid #1a1a1a;
+  border-radius: 32rpx 28rpx 36rpx 30rpx;
+  box-shadow: 8rpx 8rpx 0 rgba(0, 0, 0, 0.12);
+  z-index: 0;
+}
+
+/* ─── 胶带：颜色淡、z-index 顶层（不会被 Walter 角色名覆盖） ─── */
+.paper-bg::before,
+.paper-bg::after {
+  content: '';
+  position: absolute;
+  background: rgba(244, 208, 63, 0.65);
+  border: 4rpx solid rgba(26, 26, 26, 0.7);
+  z-index: 100;
+  box-shadow: 3rpx 3rpx 0 rgba(0, 0, 0, 0.08);
+}
+
+.paper-bg::before {
+  width: 100rpx;
+  height: 50rpx;
+  top: -22rpx;
+  right: 60rpx;
+  border-radius: 16rpx 24rpx 12rpx 20rpx;
+  transform: rotate(-8deg);
+}
+
+.paper-bg::after {
+  width: 120rpx;
+  height: 56rpx;
+  bottom: -22rpx;
+  left: 40rpx;
+  border-radius: 20rpx 16rpx 24rpx 12rpx;
+  transform: rotate(5deg);
+}
+
+.detail-shell > view,
+.detail-shell > image {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── hero ─── */
+.detail-hero {
+  text-align: center;
+  margin-bottom: 36rpx;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 10rpx 28rpx;
+  background: #1a1a1a;
+  color: #FFF8E7;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  letter-spacing: 4rpx;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+.hero-name-en {
+  margin-top: 18rpx;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+  font-size: 60rpx;
+  font-weight: 700;
+  color: #E74C3C;
+  letter-spacing: 4rpx;
+  transform: rotate(-1deg);
+  text-shadow: 4rpx 4rpx 0 rgba(0, 0, 0, 0.1);
+}
+
+.hero-name-cn {
+  margin-top: 12rpx;
+  font-size: 50rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+.hero-meta {
+  margin-top: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  font-size: 24rpx;
+  color: rgba(26, 26, 26, 0.65);
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+.hero-meta text + text {
+  position: relative;
+  padding-left: 16rpx;
+}
+
+.hero-meta text + text::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: rgba(26, 26, 26, 0.35);
+}
+
+.hero-slogan {
+  margin-top: 18rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  font-style: italic;
+  color: rgba(26, 26, 26, 0.78);
+  line-height: 1.5;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+/* ─── modules（漫画卡） ─── */
+.modules {
+  display: flex;
+  flex-direction: column;
+  gap: 36rpx;
+  padding-top: 8rpx;
+}
+
+.m-card {
+  position: relative;
+  background: #ffffff;
+  border: 6rpx solid #1a1a1a;
+  border-radius: 24rpx 28rpx 22rpx 26rpx;
+  padding: 30rpx 30rpx 32rpx;
+  box-shadow: 8rpx 8rpx 0 rgba(0, 0, 0, 0.16);
+}
+
+.m-card.card-a { transform: rotate(-1deg); }
+.m-card.card-b { transform: rotate(0.8deg); }
+.m-card.card-c { transform: rotate(-0.6deg); }
+.m-card.card-d { transform: rotate(1deg); }
+.m-card.card-e { transform: rotate(-0.7deg); }
+.m-card.card-f { transform: rotate(0.6deg); }
+
+.m-header {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-bottom: 20rpx;
+  flex-wrap: wrap;
+}
+
+.m-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ffffff;
+  border: 4rpx solid #1a1a1a;
+  box-shadow: 4rpx 4rpx 0 rgba(0, 0, 0, 0.15);
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+}
+
+.bg-red { background: #E74C3C; }
+.bg-blue { background: #4A90D9; }
+.bg-yellow { background: #F4D03F; color: #1a1a1a !important; }
+.bg-green { background: #58D68D; }
+.bg-pink { background: #E9546B; }
+
+.m-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+.m-scribble {
+  width: 160rpx;
+  height: 16rpx;
+  margin-left: 4rpx;
+}
+
+.m-text {
+  font-size: 30rpx;
+  line-height: 1.85;
+  color: rgba(26, 26, 26, 0.88);
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+  letter-spacing: 0.5rpx;
+}
+
+.m-lead {
+  margin-bottom: 18rpx;
+  padding: 16rpx 22rpx;
+  border: 4rpx solid #1a1a1a;
+  border-radius: 14rpx 18rpx 14rpx 18rpx;
+  background: rgba(244, 208, 63, 0.4);
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #B1201C;
+  font-family: "ZCOOLKuaiLe", "STKaiti", "KaiTi", sans-serif;
+  letter-spacing: 1rpx;
+  line-height: 1.55;
+  box-shadow: 4rpx 4rpx 0 rgba(0, 0, 0, 0.12);
+}
+
+.m-text .highlight {
+  color: #E74C3C;
+  font-weight: 700;
+  background: linear-gradient(transparent 60%, rgba(244, 208, 63, 0.65) 60%);
+  padding: 0 4rpx;
+}
+
+/* ─── 强项 / 补足点 列表 ─── */
+.m-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.m-item {
+  background: #FFF8E7;
+  border: 4rpx solid rgba(26, 26, 26, 0.85);
+  border-radius: 18rpx 22rpx 18rpx 22rpx;
+  padding: 18rpx 22rpx;
+  box-shadow: 4rpx 4rpx 0 rgba(0, 0, 0, 0.1);
+}
+
+.m-item-head {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 8rpx;
+}
+
+.m-dot {
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3rpx solid #1a1a1a;
+  color: #ffffff;
+  font-size: 26rpx;
+  box-shadow: 2rpx 2rpx 0 rgba(0, 0, 0, 0.14);
+}
+
+.m-item-title {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+.m-item-percent {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #E74C3C;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+  letter-spacing: 1rpx;
+}
+
+.m-item-text {
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: rgba(26, 26, 26, 0.85);
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+/* ─── footer ─── */
+.footer-actions {
+  margin-top: 48rpx;
+}
+
+.back-btn {
+  height: 96rpx;
+  background: #1a1a1a;
+  color: #FFF8E7;
+  border: 4rpx solid #1a1a1a;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  letter-spacing: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  box-shadow: 6rpx 6rpx 0 rgba(0, 0, 0, 0.22);
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+.back-btn-hover {
+  transform: translate(2rpx, 2rpx);
+  box-shadow: 3rpx 3rpx 0 rgba(0, 0, 0, 0.22);
+}
+
+.back-arrow {
+  font-size: 40rpx;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+}
+
+/* ─── 装饰 ─── */
+.sparkle, .lightning { position: absolute; pointer-events: none; }
+.sparkle { width: 40rpx; height: 40rpx; }
+.lightning { width: 32rpx; height: 48rpx; }
+.decor-sparkle-1 { top: 4%; left: 6%; transform: rotate(-12deg) scale(0.8); }
+.decor-sparkle-2 { top: 8%; right: 8%; transform: rotate(15deg) scale(0.6); }
+.decor-lightning-1 { bottom: 6%; right: 6%; transform: rotate(8deg); }

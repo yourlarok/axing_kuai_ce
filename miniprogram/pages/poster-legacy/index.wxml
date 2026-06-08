@@ -1,0 +1,83 @@
+<scroll-view class="poster-page" scroll-y>
+  <view class="poster-wrap">
+    <view class="poster-stage">
+      <image class="figma-img bg" src="{{assets.bg}}" mode="aspectFill"></image>
+      <image class="figma-img stamp-img" src="{{assets.stamp}}" mode="aspectFit"></image>
+      <image class="figma-img deco-bottom-right" src="{{assets.decoBottomRight}}" mode="aspectFit"></image>
+      <image wx:if="{{stickerSrc}}" class="role-sticker" src="{{stickerSrc}}" mode="aspectFit"></image>
+      <image class="figma-img sparkle-main" src="{{assets.sparkleMain}}" mode="aspectFit"></image>
+
+      <view class="top-title result-font">{{matchTitleDisplay}}</view>
+      <view class="name-en result-font">{{result.name}}</view>
+      <view class="name-cn cn-heavy">{{result.cnName}}</view>
+      <image class="figma-img show-tag-bg" src="{{assets.showTagBg}}" mode="aspectFit"></image>
+      <view class="show-name cn-heavy">《{{result.show}}》</view>
+      <view class="stamp-text result-font">
+        <text>MATCHED!</text>
+        <text>NO.{{result.no}}</text>
+      </view>
+
+      <view class="tag-item tag-item-0">
+        <image class="tag-bg" src="{{assets.tagBlue}}" mode="aspectFill"></image>
+        <text class="tag-text">#{{displayTags[0]}}</text>
+      </view>
+      <view class="tag-item tag-item-1">
+        <image class="tag-bg" src="{{assets.tagRed}}" mode="aspectFill"></image>
+        <text class="tag-text light">#{{displayTags[1]}}</text>
+      </view>
+      <view class="tag-item tag-item-2">
+        <image class="tag-bg" src="{{assets.tagYellow}}" mode="aspectFill"></image>
+        <text class="tag-text">#{{displayTags[2]}}</text>
+      </view>
+      <view class="tag-item tag-item-3">
+        <image class="tag-bg" src="{{assets.tagGreen}}" mode="aspectFill"></image>
+        <text class="tag-text">#{{displayTags[3]}}</text>
+      </view>
+
+      <view class="match-title cn-heavy">契合度</view>
+      <view class="match-percent result-font">{{matchPercent}}%</view>
+      <view class="star-row">
+        <text wx:for="{{stars}}" wx:key="index" class="star {{item ? 'filled' : ''}}">★</text>
+      </view>
+      <view class="match-bar">
+        <view class="match-bar-fill" style="width: {{matchBarWidth}}%"></view>
+      </view>
+
+      <image class="figma-img quote-box" src="{{assets.quoteBox}}" mode="aspectFill"></image>
+      <view class="quote-text cn-heavy">{{result.famousQuote}}</view>
+
+      <view class="analysis-title cn-heavy">画像简评</view>
+      <view class="dimension-grid">
+        <view
+          class="dimension-card"
+          wx:for="{{dimensionCards}}"
+          wx:key="key"
+          style="--dim-color: {{item.color}}"
+        >
+          <view class="dimension-card-head">
+            <text class="dimension-name cn-heavy">{{item.name}}</text>
+            <text class="dimension-level">{{item.levelLabel}} · {{item.percent}}%</text>
+          </view>
+          <view class="dimension-bar"><view class="dimension-bar-fill" style="width: {{item.percent}}%"></view></view>
+          <text class="dimension-comment">{{item.comment}}</text>
+        </view>
+      </view>
+
+      <image class="figma-img tiny-star" src="{{assets.tinyStar}}" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <view class="poster-actions">
+    <button class="action-main" loading="{{isSaving}}" bindtap="saveAsImage">
+      {{isSaving ? '正在生成图片...' : '保存 / 分享海报'}}
+    </button>
+    <button class="action-back" bindtap="goBack">返回结果页</button>
+  </view>
+
+  <view class="brand-footer">
+    <view class="brand-text">Drama TV</view>
+    <view class="brand-cn">测了么</view>
+  </view>
+
+  <canvas canvas-id="posterCanvas" class="share-canvas"></canvas>
+</scroll-view>

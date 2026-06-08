@@ -1,0 +1,31 @@
+<view class="quiz container">
+  <view class="topbar">
+    <view>
+      <view class="mini">灵魂正在加载...</view>
+      <view class="progress-text">{{currentIndex + 1}} / {{total}}</view>
+    </view>
+    <view class="badge">{{percent}}%</view>
+  </view>
+
+  <view class="progress-track">
+    <view class="progress-fill" style="width: {{percent}}%;"></view>
+  </view>
+
+  <view class="question-card hand-card {{animating ? 'slide-in' : ''}}">
+    <view class="question-no">QUESTION {{currentIndex + 1}}</view>
+    <view class="question-title black-brush">{{question.title}}</view>
+
+    <view class="options">
+      <button
+        wx:for="{{question.options}}"
+        wx:key="id"
+        class="option"
+        data-id="{{item.id}}"
+        bindtap="chooseOption"
+      >
+        <view class="option-id">{{item.id}}</view>
+        <view class="option-text">{{item.text}}</view>
+      </button>
+    </view>
+  </view>
+</view>

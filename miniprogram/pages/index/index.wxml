@@ -1,0 +1,8 @@
+<view class="home container">
+  <view class="poster-wrap">
+    <image class="home-poster" src="{{homePosterSrc}}" mode="aspectFill"></image>
+    <button class="start-btn" aria-label="开整" bindtap="handleStart">
+      <image class="start-image" src="{{startImageSrc}}" mode="widthFix"></image>
+    </button>
+  </view>
+</view>

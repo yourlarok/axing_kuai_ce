@@ -1,0 +1,98 @@
+<scroll-view class="intro-page" scroll-y>
+  <view class="hero">
+    <view class="hero-tag">Drama TV · 测了么</view>
+    <view class="hero-title">你不是一个人，你是一个角色。</view>
+    <view class="hero-sub">用 6 个维度的剧集人格测评，把你的性格映射到经典剧中人物。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">测试理论依据</view>
+    <view class="card-text">本测试整合了三套被广泛使用的人格框架，并把它们重新组织成一套「6 维剧集人格」模型，让结果更贴近你日常的行为方式。</view>
+    <view class="theory-list">
+      <view class="theory-item">
+        <view class="theory-name">大五人格 OCEAN</view>
+        <view class="theory-desc">心理学界最被广泛验证的人格框架，覆盖开放性、尽责性、外向性、宜人性、神经质五个核心方向。我们把它作为人格主结构。</view>
+      </view>
+      <view class="theory-item">
+        <view class="theory-name">MBTI 倾向偏好</view>
+        <view class="theory-desc">我们参考其在「思维 vs 情感」「计划 vs 灵活」上的表现差异，作为题目情境化设计的灵感来源，但不直接使用其 16 型分类。</view>
+      </view>
+      <view class="theory-item">
+        <view class="theory-name">DISC 行为风格</view>
+        <view class="theory-desc">在协作 / 冲突 / 压力情境下你倾向支配、影响、稳健还是审慎，被融合进我们的「务实」和「控秩」两个维度。</view>
+      </view>
+      <view class="theory-item">
+        <view class="theory-name">叙事人物原型</view>
+        <view class="theory-desc">基于经典戏剧人物原型（智者、英雄、反叛者、照顾者等）建立的剧集人物库，把你的得分匹配到最近的剧中角色。</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">六个核心维度</view>
+    <view class="card-text">每道题都会落到下面这 6 个维度上。最终的分布会决定你被映射到哪位剧中人物。</view>
+    <view class="dim-list">
+      <view
+        class="dim-item"
+        wx:for="{{dimensions}}"
+        wx:key="key"
+        style="--dim-color: {{item.color}}"
+      >
+        <view class="dim-key">{{item.key}}</view>
+        <view class="dim-body">
+          <view class="dim-name">{{item.name}}</view>
+          <view class="dim-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">测评流程</view>
+    <view class="step">1. 共 15 道情境选择题，预计 3 分钟左右完成。</view>
+    <view class="step">2. 每个选项都对应一个或多个维度的得分增量，选项之间没有「正确答案」。</view>
+    <view class="step">3. 答题完成后，根据 6 维向量与角色原型的余弦相似度匹配，生成你的剧集分身。</view>
+    <view class="step">4. 结果页可以查看契合度、画像简评，并跳转到深度画像查看强项与补足点。</view>
+  </view>
+
+  <view class="card disclaimer">
+    <view class="card-title">使用说明</view>
+    <view class="step">本测评仅作娱乐与自我观察用途，不构成心理诊断或职业建议。</view>
+    <view class="step">请按你的真实倾向作答，避免选择「你希望自己是」的选项。</view>
+  </view>
+
+  <view class="card gender-card">
+    <view class="card-title">你希望被映射到哪种角色？</view>
+    <view class="card-text">这只是一个匹配偏好。我们会优先把你映射到你选择的性别角色（不强制）。</view>
+    <view class="gender-options">
+      <view
+        class="gender-option {{userGender === 'male' ? 'on' : ''}}"
+        data-gender="male"
+        bindtap="selectGender"
+      >
+        <text class="gender-emoji">♂</text>
+        <text class="gender-label">男性角色</text>
+      </view>
+      <view
+        class="gender-option {{userGender === 'female' ? 'on' : ''}}"
+        data-gender="female"
+        bindtap="selectGender"
+      >
+        <text class="gender-emoji">♀</text>
+        <text class="gender-label">女性角色</text>
+      </view>
+      <view
+        class="gender-option {{userGender === 'any' ? 'on' : ''}}"
+        data-gender="any"
+        bindtap="selectGender"
+      >
+        <text class="gender-emoji">✦</text>
+        <text class="gender-label">都行</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="cta-wrap">
+    <button class="cta-btn" bindtap="startQuiz">开始答题</button>
+  </view>
+</scroll-view>

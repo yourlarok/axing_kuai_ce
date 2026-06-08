@@ -1,0 +1,61 @@
+<view class="loading-page">
+  <!-- 顶部标题 -->
+  <view class="loading-title">
+    <text class="title-deco">◆</text>
+    <text> 灵魂雷达扫描中 </text>
+    <text class="title-deco">◆</text>
+  </view>
+  <view class="loading-subtitle">ANALYZING YOUR PERSONA</view>
+
+  <!-- 雷达主体 -->
+  <view class="scanner">
+    <!-- 同心刻度圆 -->
+    <view class="grid-ring grid-ring-1"></view>
+    <view class="grid-ring grid-ring-2"></view>
+    <view class="grid-ring grid-ring-3"></view>
+    <view class="grid-ring grid-ring-4"></view>
+    <!-- 十字虚线 -->
+    <view class="cross cross-h"></view>
+    <view class="cross cross-v"></view>
+
+    <!-- 扇形扫描波 -->
+    <view class="sweep-beam"></view>
+
+    <!-- 中心 + 脉冲 -->
+    <view class="center-dot"></view>
+    <view class="pulse pulse-1"></view>
+    <view class="pulse pulse-2"></view>
+    <view class="pulse pulse-3"></view>
+
+    <!-- 被检测到的目标点（依次闪烁） -->
+    <view class="target target-a"></view>
+    <view class="target target-b"></view>
+    <view class="target target-c"></view>
+    <view class="target target-d"></view>
+
+    <!-- 6 维度浮标 -->
+    <view class="dim-tag dim-O" style="background: #EF2B35;">O</view>
+    <view class="dim-tag dim-I" style="background: #2C7BD0;">I</view>
+    <view class="dim-tag dim-A" style="background: #F6A43A;">A</view>
+    <view class="dim-tag dim-E" style="background: #E9546B;">E</view>
+    <view class="dim-tag dim-H" style="background: #35A6A0;">H</view>
+    <view class="dim-tag dim-Q" style="background: #8BC34A;">Q</view>
+  </view>
+
+  <!-- 状态文案卡 -->
+  <view class="status-card">
+    <view class="status-tape"></view>
+    <view class="status-line">{{loadingText}}</view>
+    <view class="status-progress">
+      <view class="progress-track"><view class="progress-fill" style="width: {{percent}}%;"></view></view>
+      <view class="progress-text">{{percent}}%</view>
+    </view>
+    <view class="status-steps">
+      <view class="step-dot {{textIndex >= 0 ? 'on' : ''}}"></view>
+      <view class="step-dot {{textIndex >= 1 ? 'on' : ''}}"></view>
+      <view class="step-dot {{textIndex >= 2 ? 'on' : ''}}"></view>
+      <view class="step-dot {{textIndex >= 3 ? 'on' : ''}}"></view>
+      <view class="step-dot {{textIndex >= 4 ? 'on' : ''}}"></view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,283 @@
+<view class="result-page-shell">
+  <swiper
+    class="result-swiper"
+    current="{{activeIndex}}"
+    duration="320"
+    easing-function="easeOutCubic"
+    bindchange="onSwiperChange"
+  >
+    <!-- ═══════ Module 1: Hero Result ═══════ -->
+    <swiper-item>
+      <view class="screen-wrap">
+        <view class="module hero-module {{moduleVisible[0] ? 'module-in' : ''}}">
+          <view class="paper-bg"></view>
+
+          <view class="stamp-badge" wx:if="{{assets.stampMatched}}">
+            <image class="stamp-img" src="{{assets.stampMatched}}" mode="aspectFit"></image>
+            <view class="stamp-no">NO.{{result.no || '???'}}</view>
+          </view>
+
+          <view class="hero-label">
+            <text class="label-text">你的人设速配结果是</text>
+            <image class="label-scribble" src="{{assets.heroLabelScribble}}" mode="aspectFit"></image>
+          </view>
+
+          <view class="hero-name-en">{{result.name}}</view>
+          <view class="hero-name-cn">
+            <text>{{result.cnName}}</text>
+            <text class="divider">｜</text>
+            <text class="show-name">《{{result.show}}》</text>
+          </view>
+
+          <view class="hero-slogan">
+            <text>"{{result.slogan}}"</text>
+          </view>
+
+          <view class="character-sticker">
+            <image wx:if="{{stickerSrc}}" class="sticker-img" src="{{stickerSrc}}" mode="aspectFit"></image>
+            <view class="tape-label">
+              <text>{{result.show || 'DRAMA'}}</text>
+              <text class="tape-dot">●</text>
+              <text>美剧档案</text>
+            </view>
+          </view>
+
+          <image class="doodle-curve" src="{{assets.doodleCurveUri}}" mode="scaleToFill"></image>
+
+          <image
+            wx:for="{{decor.hero.sparkles}}"
+            wx:key="id"
+            wx:for-index="idx"
+            class="sparkle"
+            src="{{assets.sparkleUri}}"
+            mode="aspectFit"
+            style="top:{{item.top}}; left:{{item.left}}; right:{{item.right}}; bottom:{{item.bottom}}; transform: rotate({{item.rotate}}deg) scale({{item.scale}});"
+          ></image>
+          <image
+            wx:for="{{decor.hero.lightnings}}"
+            wx:key="id"
+            wx:for-index="idx"
+            class="lightning"
+            src="{{assets.lightningUri}}"
+            mode="aspectFit"
+            style="top:{{item.top}}; left:{{item.left}}; right:{{item.right}}; bottom:{{item.bottom}}; transform: rotate({{item.rotate}}deg) scale({{item.scale}});"
+          ></image>
+        </view>
+      </view>
+    </swiper-item>
+
+    <!-- ═══════ Module 2: Radar + Bars (合并) ═══════ -->
+    <swiper-item>
+      <view class="screen-wrap">
+        <view class="module radar-module {{moduleVisible[1] ? 'module-in' : ''}}">
+          <view class="paper-bg"></view>
+          <view class="module-title">
+            <text class="title-deco">◆</text>
+            <text> 灵魂雷达扫描图 </text>
+            <text class="title-deco">◆</text>
+          </view>
+          <view class="module-subtitle">PERSONALITY RADAR</view>
+
+          <view class="radar-frame">
+            <image wx:if="{{radar.svgUri}}" class="radar-image" src="{{radar.svgUri}}" mode="aspectFit"></image>
+          </view>
+
+          <!-- 六维条形图（紧跟雷达下方） -->
+          <view class="bars-container compact-bars">
+            <view class="doodle-bar" wx:for="{{cards}}" wx:key="key">
+              <view class="bar-label-row">
+                <text class="bar-icon">{{item.icon}}</text>
+                <text class="bar-label">{{item.name}} {{item.key}}</text>
+                <text class="bar-value">{{item.percent}}%</text>
+              </view>
+              <view class="bar-track">
+                <view class="bar-fill" style="width: {{barWidths[index]}}%; background: {{item.color}};"></view>
+              </view>
+            </view>
+          </view>
+
+          <view class="radar-note">
+            <text class="note-highlight">科学含量：</text>
+            <text>约等于朋友饭桌上的认真分析。</text>
+          </view>
+
+          <image
+            wx:for="{{decor.radar.sparkles}}"
+            wx:key="id"
+            class="sparkle"
+            src="{{assets.sparkleUri}}"
+            mode="aspectFit"
+            style="top:{{item.top}}; left:{{item.left}}; right:{{item.right}}; bottom:{{item.bottom}}; transform: rotate({{item.rotate}}deg) scale({{item.scale}});"
+          ></image>
+          <image
+            wx:for="{{decor.radar.lightnings}}"
+            wx:key="id"
+            class="lightning"
+            src="{{assets.lightningUri}}"
+            mode="aspectFit"
+            style="top:{{item.top}}; left:{{item.left}}; right:{{item.right}}; bottom:{{item.bottom}}; transform: rotate({{item.rotate}}deg) scale({{item.scale}});"
+          ></image>
+        </view>
+      </view>
+    </swiper-item>
+
+    <!-- ═══════ Module 4: Analysis (Tags + Brief Cards) ═══════ -->
+    <swiper-item>
+      <view class="screen-wrap">
+        <view class="module analysis-module {{moduleVisible[2] ? 'module-in' : ''}}">
+          <view class="paper-bg"></view>
+          <view class="module-title">
+            <text class="title-deco">◆</text>
+            <text> 角色解读 </text>
+            <text class="title-deco">◆</text>
+          </view>
+          <view class="module-subtitle">CHARACTER INSIGHTS</view>
+
+          <view class="tags-strip">
+            <view
+              class="sticker-tag"
+              wx:for="{{tags}}"
+              wx:key="text"
+              style="background: {{item.bg}}; border-color: {{item.border}}; color: {{item.textColor}}; transform: rotate({{item.rotate}}deg);"
+            >
+              #{{item.text}}
+            </view>
+          </view>
+
+          <view class="analysis-cards">
+            <view
+              class="analysis-card {{item.cardClass}}"
+              wx:for="{{analysisCards}}"
+              wx:key="badge"
+            >
+              <view class="card-header">
+                <view class="card-badge {{item.badgeClass}}">{{item.badge}}</view>
+                <view class="card-h3">{{item.title}}</view>
+                <image class="card-scribble" src="{{item.scribbleUri}}" mode="aspectFit"></image>
+              </view>
+              <view class="card-text">
+                <block wx:for="{{item.segments}}" wx:for-item="seg" wx:for-index="segIdx" wx:key="segIdx">
+                  <text wx:if="{{seg.type === 'highlight'}}" class="highlight">{{seg.value}}</text>
+                  <text wx:else>{{seg.value}}</text>
+                </block>
+              </view>
+              <image wx:if="{{item.doodleUri}}" class="card-doodle" src="{{item.doodleUri}}" mode="aspectFit"></image>
+            </view>
+          </view>
+
+          <button class="detail-btn" bindtap="goDetail">
+            <text>查看详情</text>
+            <text class="detail-arrow">›</text>
+          </button>
+
+          <image
+            wx:for="{{decor.analysis.sparkles}}"
+            wx:key="id"
+            class="sparkle"
+            src="{{assets.sparkleUri}}"
+            mode="aspectFit"
+            style="top:{{item.top}}; left:{{item.left}}; right:{{item.right}}; bottom:{{item.bottom}}; transform: rotate({{item.rotate}}deg) scale({{item.scale}});"
+          ></image>
+          <image
+            wx:for="{{decor.analysis.lightnings}}"
+            wx:key="id"
+            class="lightning"
+            src="{{assets.lightningUri}}"
+            mode="aspectFit"
+            style="top:{{item.top}}; left:{{item.left}}; right:{{item.right}}; bottom:{{item.bottom}}; transform: rotate({{item.rotate}}deg) scale({{item.scale}});"
+          ></image>
+        </view>
+      </view>
+    </swiper-item>
+
+    <!-- ═══════ Module 5: Share ═══════ -->
+    <swiper-item>
+      <view class="screen-wrap">
+        <view class="module share-module {{moduleVisible[3] ? 'module-in' : ''}}">
+          <view class="paper-bg"></view>
+          <view class="module-title">
+            <text class="title-deco">◆</text>
+            <text> 朋友圈金句卡 </text>
+            <text class="title-deco">◆</text>
+          </view>
+          <view class="module-subtitle">SHARE YOUR DRAMA</view>
+
+          <view class="share-card-wrapper">
+            <view class="share-card">
+              <view class="share-card-header">
+                <text class="share-label">我的美剧人设</text>
+              </view>
+              <view class="share-card-body">
+                <view class="share-quote">{{shareQuote.main}}</view>
+                <view class="share-quote-sub" wx:if="{{shareQuote.sub}}">{{shareQuote.sub}}</view>
+              </view>
+              <view class="share-card-footer">
+                <view class="share-character">
+                  <image wx:if="{{stickerSrc}}" class="share-avatar" src="{{stickerSrc}}" mode="aspectFit"></image>
+                  <text class="share-char-name">{{result.name}}</text>
+                </view>
+                <view class="share-brand">Drama TV 测了么</view>
+              </view>
+              <view class="share-tape tape-tl"></view>
+              <view class="share-tape tape-br"></view>
+            </view>
+          </view>
+
+          <view class="action-buttons">
+            <button class="action-btn primary-btn" bindtap="openShareSheet">
+              <text>分享给朋友</text>
+              <text class="btn-icon">→</text>
+            </button>
+          </view>
+
+          <view class="bottom-brand">
+            <view class="brand-name">Drama TV 测了么</view>
+            <view class="brand-slogan">（美剧续集） "COME ON" （由你书写）</view>
+          </view>
+
+          <image
+            wx:for="{{decor.share.sparkles}}"
+            wx:key="id"
+            class="sparkle"
+            src="{{assets.sparkleUri}}"
+            mode="aspectFit"
+            style="top:{{item.top}}; left:{{item.left}}; right:{{item.right}}; bottom:{{item.bottom}}; transform: rotate({{item.rotate}}deg) scale({{item.scale}});"
+          ></image>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view class="dots">
+    <view
+      wx:for="{{pageCount}}"
+      wx:key="*this"
+      class="dot {{activeIndex === index ? 'active' : ''}}"
+      data-index="{{index}}"
+      bindtap="goToPage"
+    ></view>
+  </view>
+
+  <view class="share-mask {{showShareSheet ? 'show' : ''}}" bindtap="closeShareSheet">
+    <view class="share-sheet" catchtap="">
+      <view class="sheet-title">选择分享方式</view>
+      <button class="sheet-item" bindtap="shareQuoteCard">
+        <text class="sheet-emoji">💬</text>
+        <view class="sheet-text">
+          <text class="sheet-name">只分享金句</text>
+          <text class="sheet-desc">把这张文字卡发给朋友</text>
+        </view>
+      </button>
+      <button class="sheet-item" bindtap="sharePoster">
+        <text class="sheet-emoji">🎞</text>
+        <view class="sheet-text">
+          <text class="sheet-name">分享精简海报</text>
+          <text class="sheet-desc">完整六维与角色的人设海报</text>
+        </view>
+      </button>
+      <button class="sheet-cancel" bindtap="closeShareSheet">取消</button>
+    </view>
+  </view>
+
+  <canvas canvas-id="quoteCanvas" class="hidden-canvas"></canvas>
+</view>

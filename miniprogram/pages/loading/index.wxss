@@ -1,0 +1,311 @@
+page {
+  background: #ef2b35;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.loading-page {
+  min-height: 100vh;
+  padding: 80rpx 40rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* ─── 顶部标题 ─── */
+.loading-title {
+  font-size: 46rpx;
+  text-align: center;
+  letter-spacing: 4rpx;
+  color: #FFF8E7;
+  margin-bottom: 6rpx;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+.title-deco {
+  color: #F4D03F;
+  font-size: 36rpx;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.loading-subtitle {
+  font-size: 22rpx;
+  text-align: center;
+  color: rgba(255, 248, 231, 0.65);
+  letter-spacing: 5rpx;
+  margin-bottom: 56rpx;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+}
+
+/* ─── 雷达主体 ─── */
+.scanner {
+  position: relative;
+  width: 540rpx;
+  height: 540rpx;
+  border-radius: 50%;
+  background: #FFF8E7;
+  border: 6rpx solid #1a1a1a;
+  box-shadow: 8rpx 8rpx 0 rgba(0, 0, 0, 0.2);
+  margin-bottom: 60rpx;
+  overflow: hidden;
+}
+
+/* 同心刻度圆 */
+.grid-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 2rpx dashed rgba(26, 26, 26, 0.32);
+  transform: translate(-50%, -50%);
+}
+
+.grid-ring-1 { width: 88%; height: 88%; }
+.grid-ring-2 { width: 66%; height: 66%; }
+.grid-ring-3 { width: 44%; height: 44%; }
+.grid-ring-4 { width: 22%; height: 22%; border-style: solid; border-color: rgba(26, 26, 26, 0.45); }
+
+/* 十字虚线 */
+.cross {
+  position: absolute;
+  background: rgba(26, 26, 26, 0.28);
+}
+
+.cross-h {
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2rpx;
+  transform: translateY(-50%);
+}
+
+.cross-v {
+  top: 6%;
+  bottom: 6%;
+  left: 50%;
+  width: 2rpx;
+  transform: translateX(-50%);
+}
+
+/* 扫描扇形（旋转） */
+.sweep-beam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 50%;
+  transform-origin: top left;
+  background: conic-gradient(
+    from 0deg,
+    rgba(231, 43, 53, 0.45) 0deg,
+    rgba(231, 43, 53, 0.18) 30deg,
+    rgba(231, 43, 53, 0) 60deg
+  );
+  animation: sweep 2.4s linear infinite;
+  z-index: 2;
+}
+
+/* fallback：如果不支持 conic-gradient，用伪元素扇形 */
+.sweep-beam::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    rgba(231, 43, 53, 0.55) 0%,
+    rgba(231, 43, 53, 0.0) 35%
+  );
+  border-top-left-radius: 100%;
+}
+
+/* 中心点 */
+.center-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18rpx;
+  height: 18rpx;
+  background: #1a1a1a;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  box-shadow: 0 0 0 4rpx #F4D03F;
+}
+
+/* 脉冲圈：从中心向外扩散 */
+.pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30rpx;
+  height: 30rpx;
+  border: 4rpx solid rgba(231, 43, 53, 0.6);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 2.4s ease-out infinite;
+  opacity: 0;
+  z-index: 1;
+}
+
+.pulse-1 { animation-delay: 0s; }
+.pulse-2 { animation-delay: 0.8s; }
+.pulse-3 { animation-delay: 1.6s; }
+
+/* 被识别的"目标点"，闪烁出现 */
+.target {
+  position: absolute;
+  width: 22rpx;
+  height: 22rpx;
+  background: #F4D03F;
+  border: 3rpx solid #1a1a1a;
+  border-radius: 50%;
+  z-index: 3;
+  box-shadow: 0 0 12rpx rgba(244, 208, 63, 0.7);
+  animation: blink 2.4s ease-in-out infinite;
+}
+
+.target-a { left: 28%; top: 30%; animation-delay: 0.2s; }
+.target-b { right: 24%; top: 38%; animation-delay: 0.8s; }
+.target-c { left: 36%; bottom: 26%; animation-delay: 1.4s; }
+.target-d { right: 30%; bottom: 32%; animation-delay: 2.0s; }
+
+/* 6 个维度浮标，绕着雷达 */
+.dim-tag {
+  position: absolute;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 4rpx solid #1a1a1a;
+  color: #ffffff;
+  font-size: 28rpx;
+  letter-spacing: 1rpx;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+  box-shadow: 4rpx 4rpx 0 rgba(0, 0, 0, 0.2);
+  z-index: 4;
+  animation: bob 3.6s ease-in-out infinite;
+}
+
+.dim-O { top: -28rpx; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+.dim-I { top: 80rpx; right: -28rpx; animation-delay: 0.4s; }
+.dim-A { bottom: 80rpx; right: -28rpx; animation-delay: 0.8s; }
+.dim-E { bottom: -28rpx; left: 50%; transform: translateX(-50%); animation-delay: 1.2s; }
+.dim-H { bottom: 80rpx; left: -28rpx; animation-delay: 1.6s; }
+.dim-Q { top: 80rpx; left: -28rpx; animation-delay: 2.0s; }
+
+/* ─── 状态卡片 ─── */
+.status-card {
+  position: relative;
+  width: 100%;
+  max-width: 600rpx;
+  padding: 40rpx 36rpx 32rpx;
+  background: #FFF8E7;
+  border: 5rpx solid #1a1a1a;
+  border-radius: 24rpx 28rpx 22rpx 26rpx;
+  box-shadow: 6rpx 6rpx 0 rgba(0, 0, 0, 0.2);
+}
+
+.status-tape {
+  position: absolute;
+  top: -22rpx;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 120rpx;
+  height: 44rpx;
+  background: rgba(244, 208, 63, 0.78);
+  border: 4rpx solid rgba(26, 26, 26, 0.7);
+  border-radius: 16rpx 24rpx 12rpx 20rpx;
+  box-shadow: 3rpx 3rpx 0 rgba(0, 0, 0, 0.1);
+}
+
+.status-line {
+  text-align: center;
+  font-size: 32rpx;
+  color: #B1201C;
+  letter-spacing: 1rpx;
+  line-height: 1.5;
+  margin-bottom: 22rpx;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+  min-height: 48rpx;
+}
+
+.status-progress {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 18rpx;
+}
+
+.progress-track {
+  flex: 1;
+  height: 16rpx;
+  background: #ffffff;
+  border: 3rpx solid #1a1a1a;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #ef2b35;
+  border-right: 3rpx solid #1a1a1a;
+  transition: width 0.4s ease;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #1a1a1a;
+  letter-spacing: 1rpx;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+  min-width: 64rpx;
+  text-align: right;
+}
+
+.status-steps {
+  display: flex;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.step-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: rgba(26, 26, 26, 0.18);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.step-dot.on {
+  background: #ef2b35;
+  transform: scale(1.2);
+}
+
+/* ─── 动画 ─── */
+@keyframes sweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%   { width: 30rpx; height: 30rpx; opacity: 0.7; }
+  80%  { opacity: 0.05; }
+  100% { width: 480rpx; height: 480rpx; opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 35%       { opacity: 0; transform: scale(0.4); }
+  45%, 65%      { opacity: 1; transform: scale(1); }
+  100%          { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -4rpx; }
+}

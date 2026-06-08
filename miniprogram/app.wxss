@@ -1,0 +1,98 @@
+page {
+  min-height: 100vh;
+  background: #ef2b35;
+  color: #171313;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.container {
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+button {
+  background: initial;
+  border-radius: 0;
+  line-height: 1.2;
+}
+
+button::after {
+  border: none;
+}
+
+.font-hand {
+  font-family: "ZCOOLKuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.font-marker {
+  font-family: "PermanentMarker", "Arial Black", "Impact", sans-serif;
+  letter-spacing: 2rpx;
+}
+
+.cn-heavy {
+  font-family: "ZCOOLKuaiLe", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-weight: 900;
+}
+
+.hand-card {
+  position: relative;
+  box-sizing: border-box;
+  background: #fff4d9;
+  border: 6rpx solid #171313;
+  box-shadow: 10rpx 10rpx 0 rgba(0, 0, 0, 0.16);
+}
+
+.brush-title {
+  color: #ef2b35;
+  font-weight: 900;
+  letter-spacing: -2rpx;
+  text-shadow: 4rpx 4rpx 0 rgba(255, 255, 255, 0.65);
+}
+
+.black-brush {
+  color: #070707;
+  font-weight: 900;
+  line-height: 1.05;
+  text-shadow: 3rpx 3rpx 0 rgba(0, 0, 0, 0.08);
+}
+
+.primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 104rpx;
+  color: #050505;
+  background: #ef2b35;
+  border: 5rpx solid #050505;
+  border-radius: 22rpx;
+  font-size: 48rpx;
+  font-weight: 900;
+  box-shadow: 8rpx 8rpx 0 #050505;
+}
+
+.secondary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 82rpx;
+  color: #050505;
+  background: #fff4d9;
+  border: 4rpx solid #050505;
+  border-radius: 18rpx;
+  font-size: 30rpx;
+  font-weight: 800;
+  box-shadow: 5rpx 5rpx 0 #050505;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  border: 4rpx solid #050505;
+  background: #66c8ee;
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 800;
+}

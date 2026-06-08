@@ -1,0 +1,831 @@
+/* ═══════════════════════════════════════════
+   DramaTV 结果页 - 手绘卡通风格 1:1 还原 React 版
+   单位换算：1px ≈ 2rpx（375 设计宽度 -> 750rpx）
+   ═══════════════════════════════════════════ */
+
+page {
+  background: #E53935;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #1a1a1a;
+}
+
+.result-page-shell {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #E53935;
+}
+
+.result-swiper {
+  width: 100%;
+  height: 100vh;
+}
+
+.screen-wrap {
+  width: 100%;
+  height: 100vh;
+  padding: 32rpx 32rpx 110rpx;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* module 容器（对应 React .module）
+   注意：让 paper-bg 比 module 小一圈，给胶带预留外突空间，避免被 swiper-item 裁切 */
+.module {
+  position: relative;
+  margin: 0 auto;
+  padding: 50rpx 40rpx 50rpx;
+  background: transparent;
+  border-radius: 32rpx 28rpx 36rpx 30rpx;
+  opacity: 0;
+  transform: translateY(40rpx);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  min-height: calc(100vh - 142rpx);
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.module.module-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* paper-bg 米色纸卡 */
+.paper-bg {
+  position: absolute;
+  top: 24rpx;
+  bottom: 24rpx;
+  left: 16rpx;
+  right: 16rpx;
+  background: #F5ECD7;
+  border: 6rpx solid #1a1a1a;
+  border-radius: 32rpx 28rpx 36rpx 30rpx;
+  box-shadow: 8rpx 8rpx 0 rgba(0, 0, 0, 0.12);
+  z-index: 0;
+}
+
+/* 胶带：作为 paper-bg 的子伪元素，外突仍在 module 内 */
+.paper-bg::before,
+.paper-bg::after {
+  content: '';
+  position: absolute;
+  background: rgba(244, 208, 63, 0.92);
+  border: 4rpx solid #1a1a1a;
+  z-index: 5;
+  box-shadow: 3rpx 3rpx 0 rgba(0, 0, 0, 0.12);
+}
+
+.paper-bg::before {
+  width: 100rpx;
+  height: 50rpx;
+  top: -22rpx;
+  right: 60rpx;
+  border-radius: 16rpx 24rpx 12rpx 20rpx;
+  transform: rotate(-8deg);
+}
+
+.paper-bg::after {
+  width: 120rpx;
+  height: 56rpx;
+  bottom: -22rpx;
+  left: 40rpx;
+  border-radius: 20rpx 16rpx 24rpx 12rpx;
+  transform: rotate(5deg);
+}
+
+.module > view:not(.paper-bg),
+.module > image,
+.module > button {
+  position: relative;
+  z-index: 1;
+}
+
+.module > .paper-bg {
+  z-index: 0;
+}
+
+/* ─── module 标题 ─── */
+.module-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8rpx;
+  letter-spacing: 4rpx;
+  color: #1a1a1a;
+}
+
+.title-deco {
+  color: #E74C3C;
+  font-size: 36rpx;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.module-subtitle {
+  font-size: 26rpx;
+  text-align: center;
+  color: rgba(26, 26, 26, 0.5);
+  margin-bottom: 40rpx;
+  letter-spacing: 2rpx;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+}
+
+/* ─── 装饰元素（Sparkle / Lightning / doodle-curve）─── */
+.sparkle,
+.lightning {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sparkle {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.lightning {
+  width: 32rpx;
+  height: 48rpx;
+}
+
+.doodle-curve {
+  position: absolute;
+  bottom: 20rpx;
+  right: 30rpx;
+  width: 200rpx;
+  height: 80rpx;
+  z-index: 2;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════
+   Module 1: Hero
+   ═══════════════════════════════════════════ */
+.hero-module {
+  text-align: center;
+}
+
+.stamp-badge {
+  position: absolute;
+  top: 8rpx;
+  right: 30rpx;
+  width: 180rpx;
+  height: 180rpx;
+  z-index: 8;
+  transform: rotate(12deg);
+  filter: drop-shadow(4rpx 4rpx 0 rgba(0, 0, 0, 0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-img {
+  width: 100%;
+  height: 100%;
+}
+
+.stamp-no {
+  position: absolute;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+  font-size: 18rpx;
+  font-weight: 700;
+  color: rgba(177, 32, 28, 0.55);
+  letter-spacing: 0.5rpx;
+  text-shadow: 1rpx 1rpx 0 rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  bottom: 42rpx;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 32rpx;
+  margin-top: 24rpx;
+}
+
+.label-text {
+  font-size: 32rpx;
+  color: rgba(26, 26, 26, 0.7);
+  letter-spacing: 4rpx;
+}
+
+.label-scribble {
+  width: 280rpx;
+  height: 16rpx;
+}
+
+.hero-name-en {
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+  font-size: 84rpx;
+  font-weight: 700;
+  color: #E74C3C;
+  letter-spacing: 6rpx;
+  line-height: 1.1;
+  margin-bottom: 20rpx;
+  text-shadow: 4rpx 4rpx 0 rgba(0, 0, 0, 0.1);
+  transform: rotate(-1deg);
+  word-break: break-word;
+}
+
+.hero-name-cn {
+  font-size: 36rpx;
+  font-weight: 700;
+  margin-bottom: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6rpx;
+  color: #1a1a1a;
+}
+
+.hero-name-cn .divider {
+  margin: 0 8rpx;
+  color: rgba(26, 26, 26, 0.4);
+}
+
+.hero-name-cn .show-name {
+  color: #E74C3C;
+}
+
+.hero-slogan {
+  padding: 0 24rpx;
+  margin-bottom: 36rpx;
+  font-size: 30rpx;
+  font-style: italic;
+  color: rgba(26, 26, 26, 0.78);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.character-sticker {
+  position: relative;
+  width: 360rpx;
+  height: 360rpx;
+  margin: 0 auto 20rpx;
+}
+
+.sticker-img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(8rpx 12rpx 16rpx rgba(0, 0, 0, 0.18));
+}
+
+.tape-label {
+  position: absolute;
+  bottom: 16rpx;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  background: #F4D03F;
+  border: 4rpx solid #1a1a1a;
+  border-radius: 8rpx;
+  padding: 8rpx 24rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  white-space: nowrap;
+  box-shadow: 4rpx 4rpx 0 rgba(0, 0, 0, 0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 12rpx;
+  color: #1a1a1a;
+}
+
+.tape-dot {
+  color: #E74C3C;
+  font-size: 16rpx;
+}
+
+/* ═══════════════════════════════════════════
+   Tags strip（嵌在 Analysis 屏顶部）
+   ═══════════════════════════════════════════ */
+.tags-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18rpx;
+  padding: 8rpx 0 28rpx;
+  margin-bottom: 8rpx;
+  border-bottom: 4rpx dashed rgba(26, 26, 26, 0.18);
+}
+
+.sticker-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14rpx 24rpx;
+  border: 4rpx solid #1a1a1a;
+  border-radius: 14rpx 18rpx 14rpx 18rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  box-shadow: 4rpx 4rpx 0 rgba(0, 0, 0, 0.2);
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+/* ═══════════════════════════════════════════
+   Module 3: Radar
+   ═══════════════════════════════════════════ */
+.radar-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16rpx 0 28rpx;
+}
+
+.radar-image {
+  width: 580rpx;
+  height: 580rpx;
+}
+
+.radar-note {
+  text-align: center;
+  font-size: 26rpx;
+  color: rgba(26, 26, 26, 0.7);
+  line-height: 1.5;
+  padding: 0 24rpx;
+}
+
+.note-highlight {
+  color: #E74C3C;
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════
+   Module 4: Bars
+   ═══════════════════════════════════════════ */
+.bars-container {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+  padding: 16rpx 0 12rpx;
+}
+
+.doodle-bar {
+  position: relative;
+}
+
+.bar-label-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 12rpx;
+}
+
+.bar-icon {
+  font-size: 32rpx;
+}
+
+.bar-label {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.bar-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #E74C3C;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+  letter-spacing: 1rpx;
+}
+
+.bar-track {
+  height: 48rpx;
+  background: rgba(26, 26, 26, 0.06);
+  border-radius: 24rpx 22rpx 26rpx 20rpx;
+  border: 4rpx solid #1a1a1a;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 4rpx 4rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 22rpx 20rpx 24rpx 18rpx;
+  transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  border-right: 3rpx solid #1a1a1a;
+}
+
+.bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 6rpx;
+  left: 12rpx;
+  right: 12rpx;
+  height: 6rpx;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 6rpx;
+}
+
+/* ═══════════════════════════════════════════
+   Module 5: Analysis
+   ═══════════════════════════════════════════ */
+.analysis-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 36rpx;
+  padding: 8rpx 0 12rpx;
+}
+
+.analysis-card {
+  position: relative;
+  background: #ffffff;
+  border: 6rpx solid #1a1a1a;
+  border-radius: 24rpx 28rpx 22rpx 26rpx;
+  padding: 28rpx 28rpx 32rpx;
+  box-shadow: 8rpx 8rpx 0 rgba(0, 0, 0, 0.16);
+}
+
+.analysis-card.card-a { transform: rotate(-1deg); }
+.analysis-card.card-b { transform: rotate(0.8deg); }
+.analysis-card.card-c { transform: rotate(-0.6deg); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-bottom: 18rpx;
+  flex-wrap: wrap;
+}
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ffffff;
+  border: 4rpx solid #1a1a1a;
+  box-shadow: 4rpx 4rpx 0 rgba(0, 0, 0, 0.15);
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+}
+
+.bg-red { background: #E74C3C; }
+.bg-blue { background: #4A90D9; }
+.bg-yellow { background: #F4D03F; color: #1a1a1a !important; }
+
+.card-h3 {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.card-scribble {
+  width: 160rpx;
+  height: 16rpx;
+  margin-left: 4rpx;
+}
+
+.card-text {
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: rgba(26, 26, 26, 0.85);
+  letter-spacing: 0.5rpx;
+}
+
+.card-text .highlight {
+  color: #E74C3C;
+  font-weight: 700;
+  background: linear-gradient(transparent 60%, rgba(244, 208, 63, 0.6) 60%);
+  padding: 0 4rpx;
+}
+
+.card-doodle {
+  position: absolute;
+  bottom: 12rpx;
+  right: 18rpx;
+  width: 60rpx;
+  height: 60rpx;
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.detail-btn {
+  margin: 36rpx auto 0;
+  width: 80%;
+  height: 92rpx;
+  background: #1a1a1a;
+  color: #FFF8E7;
+  border-radius: 999rpx;
+  border: 4rpx solid #1a1a1a;
+  font-size: 30rpx;
+  letter-spacing: 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  box-shadow: 6rpx 6rpx 0 rgba(0, 0, 0, 0.22);
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+}
+
+.detail-arrow {
+  font-size: 40rpx;
+  font-weight: 900;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+}
+
+/* ═══════════════════════════════════════════
+   Module 6: Share
+   ═══════════════════════════════════════════ */
+.share-card-wrapper {
+  margin: 16rpx 0 36rpx;
+  padding: 12rpx;
+}
+
+.share-card {
+  position: relative;
+  background: #FFF8E7;
+  border: 6rpx solid #1a1a1a;
+  border-radius: 32rpx 28rpx 36rpx 30rpx;
+  padding: 56rpx 36rpx 36rpx;
+  box-shadow: 8rpx 8rpx 0 rgba(0, 0, 0, 0.18);
+}
+
+.share-card-header {
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.share-label {
+  display: inline-block;
+  padding: 10rpx 28rpx;
+  background: #F4D03F;
+  border: 4rpx solid #1a1a1a;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  transform: rotate(-2deg);
+  color: #1a1a1a;
+}
+
+.share-card-body {
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+.share-quote {
+  font-size: 60rpx;
+  font-weight: 700;
+  color: #E74C3C;
+  line-height: 1.3;
+  letter-spacing: 2rpx;
+  margin-bottom: 16rpx;
+  font-family: "ZCOOLKuaiLe", "STKaiti", "KaiTi", "PingFang SC", sans-serif;
+}
+
+.share-quote-sub {
+  font-size: 32rpx;
+  color: rgba(26, 26, 26, 0.78);
+  line-height: 1.55;
+  font-style: italic;
+}
+
+.share-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28rpx;
+  border-top: 4rpx dashed rgba(26, 26, 26, 0.25);
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.share-character {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.share-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  border: 4rpx solid #1a1a1a;
+  background: #ffffff;
+}
+
+.share-char-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+  letter-spacing: 2rpx;
+}
+
+.share-brand {
+  font-size: 22rpx;
+  color: rgba(26, 26, 26, 0.55);
+  letter-spacing: 2rpx;
+}
+
+.share-tape {
+  position: absolute;
+  width: 100rpx;
+  height: 36rpx;
+  background: rgba(244, 208, 63, 0.9);
+  border: 3rpx solid #1a1a1a;
+  border-radius: 6rpx;
+  z-index: 3;
+}
+
+.share-tape.tape-tl {
+  top: -18rpx;
+  left: 48rpx;
+  transform: rotate(-8deg);
+}
+
+.share-tape.tape-br {
+  bottom: -18rpx;
+  right: 48rpx;
+  transform: rotate(6deg);
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.action-btn {
+  height: 96rpx;
+  border: 4rpx solid #1a1a1a;
+  border-radius: 999rpx;
+  font-size: 32rpx;
+  letter-spacing: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  font-family: "ZCOOLKuaiLe", "PingFang SC", sans-serif;
+  box-shadow: 6rpx 6rpx 0 rgba(0, 0, 0, 0.22);
+}
+
+.action-btn.primary-btn {
+  background: #E74C3C;
+  color: #FFF8E7;
+}
+
+.action-btn .btn-icon {
+  font-size: 36rpx;
+  font-family: "PermanentMarker", "Arial Black", sans-serif;
+}
+
+.bottom-brand {
+  text-align: center;
+  margin-top: 32rpx;
+  padding-top: 28rpx;
+  border-top: 4rpx dashed rgba(26, 26, 26, 0.18);
+}
+
+.bottom-brand .brand-name {
+  font-size: 28rpx;
+  color: #E74C3C;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.bottom-brand .brand-slogan {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: rgba(26, 26, 26, 0.45);
+  letter-spacing: 1rpx;
+}
+
+/* ═══════════════════════════════════════════
+   底部圆点指示器（无进度条，按你要求）
+   ═══════════════════════════════════════════ */
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  z-index: 9;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border: 3rpx solid #1a1a1a;
+  border-radius: 50%;
+  background: rgba(255, 248, 231, 0.7);
+  transition: all 0.25s ease;
+}
+
+.dot.active {
+  width: 44rpx;
+  border-radius: 999rpx;
+  background: #1a1a1a;
+}
+
+/* ═══════════════════════════════════════════
+   ActionSheet 分享方式
+   ═══════════════════════════════════════════ */
+.share-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  display: flex;
+  align-items: flex-end;
+}
+
+.share-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.share-sheet {
+  width: 100%;
+  background: #FFF8E7;
+  border-top: 6rpx solid #1a1a1a;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 32rpx calc(48rpx + env(safe-area-inset-bottom));
+  transform: translateY(20rpx);
+  transition: transform 0.25s ease;
+}
+
+.share-mask.show .share-sheet {
+  transform: translateY(0);
+}
+
+.sheet-title {
+  text-align: center;
+  font-size: 28rpx;
+  color: rgba(26, 26, 26, 0.6);
+  letter-spacing: 2rpx;
+  margin-bottom: 24rpx;
+}
+
+.sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  width: 100%;
+  padding: 24rpx 28rpx;
+  margin-bottom: 18rpx;
+  background: #ffffff;
+  border: 4rpx solid #1a1a1a;
+  border-radius: 22rpx;
+  box-shadow: 5rpx 5rpx 0 rgba(0, 0, 0, 0.18);
+  text-align: left;
+}
+
+.sheet-emoji { font-size: 44rpx; }
+
+.sheet-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.sheet-name {
+  font-size: 30rpx;
+  color: #1a1a1a;
+  font-weight: 900;
+}
+
+.sheet-desc {
+  font-size: 22rpx;
+  color: rgba(26, 26, 26, 0.55);
+}
+
+.sheet-cancel {
+  margin-top: 8rpx;
+  width: 100%;
+  height: 88rpx;
+  background: rgba(26, 26, 26, 0.08);
+  border-radius: 22rpx;
+  border: 4rpx solid #1a1a1a;
+  font-size: 28rpx;
+  color: #1a1a1a;
+}
+
+.hidden-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 750px;
+  height: 1000px;
+}
